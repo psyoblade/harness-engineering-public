@@ -1,0 +1,7 @@
+# 테스트용 용어 목록(가상의 게임)
+싸이오블레이드	<GAME_A>
+싸이오 블레이드	<GAME_A>
+싸이오블레이드M	<GAME_B>
+PSB	<GAME_A>
+블루스톰	
+psb_admin	<ACCOUNT>

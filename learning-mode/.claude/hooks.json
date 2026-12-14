@@ -1,0 +1,23 @@
+{
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "{CLAUDE_HOME}/hooks/learning-mode.sh"
+        }
+      ]
+    }
+  ],
+  "SessionStart": [
+    {
+      "matcher": "compact|clear",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "{CLAUDE_HOME}/hooks/learning-mode.sh"
+        }
+      ]
+    }
+  ]
+}

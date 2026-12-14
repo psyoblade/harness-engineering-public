@@ -1,0 +1,26 @@
+#!/bin/sh
+# second-brain wiki 저장소의 pre-commit 훅. install-wiki-hooks.ps1 이 wiki 의 .git/hooks/ 에 복사한다.
+# 페이지 폴더나 index.md 가 바뀌는 커밋이면, 커밋될 내용(스테이지)을 임시 폴더로 꺼내 sb-lint 로 검사한다.
+# ERROR 가 있거나 sb-lint 를 실행하지 못하면 커밋을 막는다.
+changed=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^(topics|systems|projects|decisions|lessons|questions)/|^index\.md$')
+[ -z "$changed" ] && exit 0
+
+lint=${SB_LINT:-"$HOME/.claude/skills/sb-lint/scripts/sb-lint.ps1"}
+if [ ! -f "$lint" ]; then
+  echo "[pre-commit] sb-lint 가 설치돼 있지 않다: install-claude-skill.bat second-brain" >&2
+  exit 1
+fi
+
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+git checkout-index -a -f --prefix="$tmp/" || exit 1
+root=$tmp
+command -v cygpath >/dev/null 2>&1 && root=$(cygpath -w "$tmp")
+
+pwsh -NoProfile -File "$lint" -WikiRoot "$root"
+code=$?
+if [ $code -ne 0 ]; then
+  echo "[pre-commit] sb-lint 가 커밋을 막았다(exit $code). 위 ERROR 를 고치고 다시 스테이지한다." >&2
+  exit 1
+fi
+exit 0

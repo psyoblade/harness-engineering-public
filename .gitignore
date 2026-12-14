@@ -1,0 +1,4 @@
+.idea/
+_workspace/
+__pycache__/
+**/.claude/settings.local.json
